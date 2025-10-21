@@ -1,1 +1,443 @@
 <H1>很游Sense嘛~</H1>
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>很遊 Sense 嘛 - 感知型智慧旅遊平台</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 設定字體為 Inter 及客製化樣式 -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc;
+        }
+        .sense-alert-card {
+            box-shadow: 0 10px 15px -3px rgba(255, 165, 0, 0.2), 0 4px 6px -2px rgba(255, 165, 0, 0.1);
+        }
+        .nav-link.active {
+            color: #1d4ed8;
+            border-bottom-width: 3px;
+            border-bottom-color: #1d4ed8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 頂部導航欄 (Top Navigation) -->
+    <header class="bg-white shadow-lg sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <h1 class="text-2xl font-extrabold text-blue-700">
+                    很遊 Sense 嘛
+                </h1>
+                <!-- 帳號管理介面 (Module 4) -->
+                <button id="user-profile-btn" class="p-2 rounded-full hover:bg-gray-100 transition duration-150">
+                    <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主內容區塊 (Main Content Area) -->
+    <main class="flex-grow max-w-7xl mx-auto w-full p-4 sm:p-6 lg:p-8">
+        
+        <!-- 導航切換 (Module 4 - Simplified View Switch) -->
+        <nav class="flex space-x-6 border-b border-gray-200 mb-6">
+            <button class="nav-link py-2 px-3 text-sm font-medium transition duration-150" data-view="planner">
+                行程規劃 (Module 1)
+            </button>
+            <button class="nav-link py-2 px-3 text-sm font-medium transition duration-150 active" data-view="live">
+                實時行程 (Module 2)
+            </button>
+            <button class="nav-link py-2 px-3 text-sm font-medium transition duration-150" data-view="insights">
+                個人化學習 (Module 3)
+            </button>
+        </nav>
+
+        <!-- 視圖容器 -->
+        <div id="view-container">
+            <!-- --------------------------------------- -->
+            <!-- 視圖一：行程規劃與生成 (Module 1) -->
+            <!-- --------------------------------------- -->
+            <section id="planner-view" class="hidden">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">AI 智慧規劃器</h2>
+                
+                <!-- 規劃輸入表單 (UI Blocks) -->
+                <div class="bg-white p-6 rounded-xl shadow-lg mb-8">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-600">旅程基本資訊</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        
+                        <!-- 旅遊地區 (台灣城市選擇) - 滿足需求 1 -->
+                        <div class="relative col-span-2 md:col-span-1">
+                            <label for="destination" class="block text-xs font-medium text-gray-500 absolute -top-2 left-3 bg-white px-1 z-10">旅遊地區 (台灣)</label>
+                            <select id="destination" class="p-3 pt-4 w-full border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 appearance-none bg-white">
+                                <option value="" disabled selected>請選擇目的地</option>
+                                <option value="Taipei">台北市</option>
+                                <option value="Taichung">台中市</option>
+                                <option value="Kaohsiung">高雄市</option>
+                                <option value="Tainan">台南市</option>
+                                <option value="Hualien">花蓮縣</option>
+                                <option value="Taitung">台東縣</option>
+                                <option value="Yilan">宜蘭縣</option>
+                            </select>
+                            <!-- 視覺化下拉箭頭 -->
+                            <div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none pt-4">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </div>
+                        </div>
+
+                        <!-- 旅遊開始日期 -->
+                        <div class="relative col-span-1 md:col-span-1">
+                            <label for="start-date" class="block text-xs font-medium text-gray-500 absolute -top-2 left-3 bg-white px-1 z-10">開始日期</label>
+                            <input type="date" id="start-date" class="p-3 pt-4 w-full border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+
+                        <!-- 旅遊結束日期 -->
+                        <div class="relative col-span-1 md:col-span-1">
+                            <label for="end-date" class="block text-xs font-medium text-gray-500 absolute -top-2 left-3 bg-white px-1 z-10">結束日期</label>
+                            <input type="date" id="end-date" class="p-3 pt-4 w-full border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+
+                        <!-- 旅伴人數 - 滿足需求 2 -->
+                        <div class="relative col-span-2 md:col-span-1">
+                            <label for="travel-count" class="block text-xs font-medium text-gray-500 absolute -top-2 left-3 bg-white px-1 z-10">旅遊人數</label>
+                            <input type="number" id="travel-count" value="2" min="1" class="p-3 pt-4 w-full border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+
+                    <!-- 偏好標籤選擇器 (UI Blocks) -->
+                    <div class="mt-6">
+                        <h3 class="text-xl font-semibold mb-3 text-blue-600">偏好標籤 (多選)</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full cursor-pointer hover:bg-blue-200">#文青</span>
+                            <span class="tag bg-gray-100 text-gray-700 text-sm font-medium px-3 py-1 rounded-full cursor-pointer hover:bg-gray-200">#戶外探險</span>
+                            <span class="tag bg-gray-100 text-gray-700 text-sm font-medium px-3 py-1 rounded-full cursor-pointer hover:bg-gray-200">#米其林美食</span>
+                            <span class="tag bg-gray-100 text-gray-700 text-sm font-medium px-3 py-1 rounded-full cursor-pointer hover:bg-gray-200">#購物</span>
+                        </div>
+                    </div>
+
+                    <!-- AI 智慧生成 (Interactive Feature) -->
+                    <button id="generate-itinerary-btn" class="mt-8 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition duration-300 shadow-md">
+                        AI 智慧生成 (Primary Action)
+                    </button>
+                </div>
+
+                <!-- 行程草稿預覽 (UI Blocks) -->
+                <div id="itinerary-draft" class="hidden bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-bold mb-4 text-gray-800">第一天行程草稿 (可拖曳與鎖定)</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center bg-gray-50 p-3 rounded-lg border-l-4 border-green-500">
+                            <span class="font-bold w-16 text-gray-500">09:00</span>
+                            <span class="flex-grow">景點 A：台北故宮 (已鎖定 🔒)</span>
+                            <button class="text-red-500 hover:text-red-700 ml-4 text-sm">手動替換</button>
+                        </div>
+                        <div class="flex items-center bg-white p-3 rounded-lg border-l-4 border-yellow-500 shadow-sm">
+                            <span class="font-bold w-16 text-gray-500">13:00</span>
+                            <span class="flex-grow">景點 B：永康街美食 (可優化)</span>
+                            <button class="text-red-500 hover:text-red-700 ml-4 text-sm">手動替換</button>
+                        </div>
+                    </div>
+                    <!-- 行程優化按鈕 (Interactive Feature) -->
+                    <button class="mt-6 bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded-lg transition duration-300">
+                        ✨ 重新優化動線
+                    </button>
+                </div>
+            </section>
+
+            <!-- --------------------------------------- -->
+            <!-- 視圖二：核心動態調整與感知 (Module 2) -->
+            <!-- --------------------------------------- -->
+            <section id="live-view" class="space-y-6">
+                <h2 class="text-3xl font-bold text-gray-800">實時旅程儀表板</h2>
+                
+                <!-- 實時狀態儀表板 & 生理狀態指示器 (UI Blocks) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white p-4 rounded-xl shadow-lg border-l-4 border-blue-500">
+                        <p class="text-sm text-gray-500">當前天氣</p>
+                        <p class="text-2xl font-bold">☁️ 陰天，25°C</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-lg border-l-4 border-green-500">
+                        <p class="text-sm text-gray-500">區域人流</p>
+                        <p class="text-2xl font-bold text-green-600">順暢 (綠色)</p>
+                    </div>
+                    <div id="fatigue-indicator" class="bg-white p-4 rounded-xl shadow-lg border-l-4 border-red-500 cursor-pointer hover:bg-red-50 transition duration-150">
+                        <!-- 生理狀態指示器 (UI Blocks) -->
+                        <p class="text-sm text-gray-500">疲勞指數 (點擊模擬疲勞)</p>
+                        <p class="text-2xl font-bold text-red-600">🔋 低 (需要休憩)</p>
+                    </div>
+                </div>
+
+                <!-- 互動式地圖 (Module 4) - Placeholder -->
+                <div id="interactive-map" class="bg-gray-200 h-64 rounded-xl flex items-center justify-center text-gray-600 border border-dashed border-gray-400">
+                    互動式地圖 (顯示路線、人流與氣象圖層)
+                </div>
+                
+                <!-- Sense Alert 提示區 (UI Blocks) -->
+                <div id="sense-alert-area" class="space-y-4">
+                    <h3 class="text-xl font-semibold text-gray-800">Sense Alert 提示區</h3>
+                    <!-- 警告卡片將由 JS 插入 -->
+                </div>
+
+                <!-- 當前行程清單 (簡化) -->
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-600">今日行程 (實時更新中)</h3>
+                    <ul class="space-y-3">
+                        <li class="flex justify-between items-center border-b pb-2">
+                            <span class="font-medium">10:00 - 12:00</span>
+                            <span class="flex-grow ml-4">景點 C：台北 101 (人流預計中等)</span>
+                            <!-- 導航切換 (Interactive Feature) -->
+                            <button class="text-blue-500 hover:text-blue-700 text-sm">導航切換</button>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+            
+            <!-- --------------------------------------- -->
+            <!-- 視圖三：個人化與預測學習 (Module 3) -->
+            <!-- --------------------------------------- -->
+            <section id="insights-view" class="hidden space-y-6">
+                <h2 class="text-3xl font-bold text-gray-800">個人化與未來靈感</h2>
+
+                <!-- 歷史行程庫 (UI Blocks) -->
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-600">歷史行程庫</h3>
+                    <div class="space-y-3">
+                        <div class="bg-gray-50 p-3 rounded-lg flex justify-between items-center">
+                            <span>2024.03 - 台中輕旅行 (已完成)</span>
+                            <button class="text-green-500 hover:text-green-600 text-sm">反饋與評分</button>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg flex justify-between items-center">
+                            <span>2023.12 - 日本京都賞楓 (已完成)</span>
+                            <button class="text-green-500 hover:text-green-600 text-sm">反饋與評分</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 預測靈感卡片 (UI Blocks) -->
+                <div class="bg-blue-50 p-6 rounded-xl shadow-lg border-l-4 border-blue-400">
+                    <h3 class="text-xl font-semibold mb-3 text-blue-800">✨ 預測式旅程靈感推薦</h3>
+                    <p class="text-gray-700 mb-4">根據您對高山與攝影的偏好，我們預測您會喜歡：</p>
+                    <div class="p-4 bg-white rounded-lg shadow-md flex justify-between items-center">
+                        <span class="font-bold text-lg">下一趟：台灣中橫公路秘境探訪</span>
+                        <!-- 一鍵生成靈感 (Interactive Feature) -->
+                        <button class="bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg text-sm transition duration-300">
+                            一鍵生成靈感
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 偏好雷達圖 (Placeholder) -->
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-600">個人化偏好雷達圖 (視覺化)</h3>
+                    <div class="h-32 flex items-center justify-center text-gray-500">
+                        [雷達圖視覺化Placeholder]
+                    </div>
+                    <!-- 編輯偏好 (Interactive Feature) -->
+                    <button class="mt-4 w-full text-blue-600 border border-blue-600 hover:bg-blue-50 py-2 rounded-lg transition duration-300">編輯偏好標籤</button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+    
+    <!-- 底部輔助區 (Module 4) -->
+    <footer class="bg-white shadow-t border-t border-gray-100 p-4 text-center text-sm text-gray-500">
+        <p>系統狀態：<span id="auth-status">初始化中...</span> | <button class="text-blue-500 hover:text-blue-700">即時客服/幫助中心</button></p>
+    </footer>
+
+    <!-- 彈出視窗 (用於 Sense Alert 替代方案) -->
+    <div id="modal-container" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white p-6 rounded-xl shadow-2xl max-w-sm w-full transform transition-all">
+            <h3 class="text-xl font-bold text-orange-600 mb-4">🚨 Sense Alert: 疲勞警示與動態調整</h3>
+            <p class="mb-4 text-gray-700">我們偵測到您的疲勞指數較高 (連續行走 2.5km)。建議您稍作休息，以獲得更好的旅遊體驗。</p>
+            
+            <!-- 替代方案視窗 (UI Blocks) -->
+            <div class="space-y-3 mb-6">
+                <p class="font-semibold text-gray-800">推薦替代方案：</p>
+                <div class="bg-yellow-50 p-3 rounded-lg border border-yellow-300">
+                    <p class="font-medium">方案 A：休憩推薦</p>
+                    <p class="text-sm text-gray-600">前往「靜心咖啡館」，步行距離 200m。預計休憩 1小時，行程延後 1小時。</p>
+                    <!-- 接受/拒絕建議 (Interactive Feature) -->
+                    <button id="accept-alert" class="mt-2 w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg text-sm">接受調整並前往</button>
+                </div>
+                <div class="bg-gray-100 p-3 rounded-lg">
+                    <p class="font-medium">方案 B：調整交通</p>
+                    <p class="text-sm text-gray-600">從步行改為搭乘計程車，節省 15 分鐘的體力消耗。</p>
+                </div>
+            </div>
+            <button id="close-modal" class="w-full text-gray-500 hover:text-gray-700 py-2 text-sm border-t pt-4">拒絕，維持原定計劃</button>
+        </div>
+    </div>
+
+    <!-- Firebase 腳本及應用程式邏輯 -->
+    <script type="module">
+        // --- 模組四: 系統服務與輔助 - Firebase 初始化 (System Services & Support - Firebase Init) ---
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, collection, query, limit, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // 全域變數檢查 (Mandatory Globals)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let app;
+        let db;
+        let auth;
+        let userId = 'loading';
+
+        const authStatusEl = document.getElementById('auth-status');
+
+        async function initializeFirebase() {
+            try {
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // 認證邏輯
+                onAuthStateChanged(auth, async (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        authStatusEl.textContent = `已認證，UID: ${userId.substring(0, 8)}...`;
+                    } else {
+                        // 嘗試使用自訂 Token 登入
+                        if (initialAuthToken) {
+                            await signInWithCustomToken(auth, initialAuthToken);
+                        } else {
+                            // 匿名登入 (作為未認證用戶的fallback)
+                            const result = await signInAnonymously(auth);
+                            userId = result.user.uid;
+                            authStatusEl.textContent = `匿名登入，UID: ${userId.substring(0, 8)}...`;
+                        }
+                    }
+                });
+
+            } catch (error) {
+                console.error("Firebase 初始化失敗:", error);
+                authStatusEl.textContent = 'Firebase 錯誤！';
+            }
+        }
+
+        // --- 應用程式主要邏輯 (Application Core Logic) ---
+
+        // 視圖切換邏輯
+        const views = {
+            'planner': document.getElementById('planner-view'),
+            'live': document.getElementById('live-view'),
+            'insights': document.getElementById('insights-view'),
+        };
+        const navLinks = document.querySelectorAll('.nav-link');
+        let currentView = 'live';
+
+        function switchView(viewName) {
+            Object.keys(views).forEach(key => {
+                views[key].classList.add('hidden');
+                if (key === viewName) {
+                    views[key].classList.remove('hidden');
+                    currentView = viewName;
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.view === viewName) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // 預設載入 Live View
+        switchView(currentView);
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => switchView(link.dataset.view));
+        });
+
+        // 模組一: 行程生成模擬
+        const generateBtn = document.getElementById('generate-itinerary-btn');
+        const itineraryDraft = document.getElementById('itinerary-draft');
+
+        generateBtn.addEventListener('click', () => {
+            // 模擬呼叫 SmartTrip Core 進行 AI 智慧生成
+            itineraryDraft.classList.remove('hidden');
+            switchView('live'); // 生成後自動切換到實時行程
+            console.log("行程已生成，切換至實時儀表板。");
+        });
+
+
+        // 模組二: 核心感知與動態調整模擬
+
+        const fatigueIndicator = document.getElementById('fatigue-indicator');
+        const modalContainer = document.getElementById('modal-container');
+        const closeBtn = document.getElementById('close-modal');
+        const acceptBtn = document.getElementById('accept-alert');
+        const senseAlertArea = document.getElementById('sense-alert-area');
+        
+        let fatigueLevel = 0.9; // 0.1 (低疲勞) 到 1.0 (高疲勞)
+
+        // 模擬疲勞度偵測，並觸發 Sense Alert
+        fatigueIndicator.addEventListener('click', () => {
+            // 模擬用戶行走一段時間，疲勞度上升到觸發點
+            if (fatigueLevel < 0.9) {
+                fatigueLevel = 0.95; 
+                fatigueIndicator.querySelector('p:last-child').innerHTML = '😫 **極高** (需要立刻休憩)';
+                fatigueIndicator.classList.remove('border-red-500');
+                fatigueIndicator.classList.add('border-orange-500');
+                simulateSenseAlert();
+            } else {
+                fatigueLevel = 0.5;
+                fatigueIndicator.querySelector('p:last-child').innerHTML = '🔋 **低** (需要休憩)';
+                fatigueIndicator.classList.remove('border-orange-500');
+                fatigueIndicator.classList.add('border-red-500');
+                modalContainer.classList.add('hidden');
+                senseAlertArea.innerHTML = `<h3 class="text-xl font-semibold text-gray-800">Sense Alert 提示區</h3><p class="text-gray-500 mt-2">目前無緊急調整建議。</p>`;
+            }
+        });
+
+        // Sense Alert 彈出模擬
+        function simulateSenseAlert() {
+            if (fatigueLevel >= 0.9) {
+                // 顯示 Sense Alert 卡片 (Module 2 UI Blocks)
+                const alertCard = `
+                    <div id="active-alert-card" class="sense-alert-card bg-orange-50 p-4 rounded-xl shadow-lg border-l-4 border-orange-500 flex justify-between items-center transition duration-300">
+                        <div>
+                            <p class="font-bold text-orange-800">🚨 Sense Alert: 疲勞警示</p>
+                            <p class="text-sm text-orange-700">我們建議您前往「靜心咖啡館」休憩。點擊查看調整方案。</p>
+                        </div>
+                        <button id="open-modal-btn" class="bg-orange-500 hover:bg-orange-600 text-white py-2 px-4 rounded-lg text-sm transition duration-150">
+                            查看方案
+                        </button>
+                    </div>
+                `;
+                senseAlertArea.innerHTML = alertCard;
+                
+                // 設置彈出視窗的事件
+                document.getElementById('open-modal-btn').addEventListener('click', () => {
+                    modalContainer.classList.remove('hidden');
+                });
+            }
+        }
+
+        // 接受/拒絕建議 (Interactive Features)
+        closeBtn.addEventListener('click', () => {
+            modalContainer.classList.add('hidden');
+            senseAlertArea.innerHTML = `<h3 class="text-xl font-semibold text-gray-800">Sense Alert 提示區</h3><p class="text-gray-500 mt-2">已拒絕調整。請注意休息。</p>`;
+        });
+
+        acceptBtn.addEventListener('click', () => {
+            // 模擬行程動態調整邏輯
+            console.log("已接受調整，SmartTrip Core 正在重新計算行程動線...");
+            // 實際操作中，這裡會向 Firebase 寫入新行程
+            modalContainer.classList.add('hidden');
+            senseAlertArea.innerHTML = `<h3 class="text-xl font-semibold text-gray-800">Sense Alert 提示區</h3><p class="text-green-600 mt-2 font-bold">✅ 行程已成功調整！下一站：靜心咖啡館。</p>`;
+        });
+
+
+        // 初始化應用程式
+        window.onload = initializeFirebase;
+    </script>
+</body>
+</html>
